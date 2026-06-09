@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo IFC 3D</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;}
+#viewer{width:100%;height:100%;}
+.info{
+position:fixed;top:10px;left:10px;background:#fff;padding:8px;
+font-family:Arial;border-radius:6px;z-index:10;
+}
+</style>
+</head>
+<body>
+<div class="info">Arraste para orbitar • Scroll para zoom</div>
+<div id="viewer"></div>
+
+<script type="module">
+import { IfcViewerAPI } from "https://unpkg.com/web-ifc-viewer@1.0.218/dist/ifc-viewer-api.js";
+
+const container = document.getElementById("viewer");
+const viewer = new IfcViewerAPI({container});
+viewer.axes.setAxes();
+viewer.grid.setGrid();
+
+await viewer.IFC.loadIfcUrl("./modelo.ifc");
+viewer.context.fitToFrame();
+</script>
+</body>
+</html>
